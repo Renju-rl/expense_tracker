@@ -1,0 +1,16 @@
+[
+    {
+        "title": "Petrol",
+        "amount": 100,
+        "category": "Transport / Fuel",
+        "date": "2026-12-04",
+        "description": "Price increased"
+    },
+    {
+        "title": "Lunch",
+        "amount": 150,
+        "category": "Food",
+        "date": "2026-12-04",
+        "description": "It's Good"
+    }
+]

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Expense Tracker</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+    <header>
+        <h1>AI Expense Tracker</h1>
+        <p>Manage your expenses smartly with Gemini AI</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Add New Expense</h2>
+            <p class="subtitle">Enter your expense details below</p>
+            <form action="/add_expense" method="POST">
+                <labe>Expense Title</labe>
+                <input type="text" name="title" placeholder="Example:Petrol" required>
+
+                <label>Amount (INR)</label>
+                <input type="number" name="amount" placeholder="Example: 130" min="0.01" step="0.01" required>
+
+                <label>Date</label>
+                <input type="date" name="date" value="{{today}} required">
+
+                <label>Description</label>
+                <textarea name="description" placeholder="Describe your expense..." required></textarea>
+
+                <button type="submit"> Analyze & Save Expense </button>
+            </form>
+        </div>
+
+        <div class="card history">
+            <h2>Expense History</h2>
+            <p class="subtitle">Your saved transactions</p>
+
+            {% if expenses %}
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Amount</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for expense in expenses %}
+                        <tr>
+                            <td>{{ expense.title }}</td>
+                            <td class="amount"> ₹{{ expense.amount }} </td>
+                            <td> <span class="category">{{ expense.category }}</span> </td>
+                            <td>{{ expense.date }}</td>
+                            <td>{{ expense.description }}</td>
+                            <td>
+                                <a class="delete-btn" href="/delete_expense/{{ loop.index0 }}" 
+                                onclick="return confirm('Are you sure you want to delete this expense?')"> 
+                                Delete </a></td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+
+            <div class="empty">
+                <div class="empty-icon">📊</div>
+                <h3>No Expenses Yet</h3>
+                <p>Add your first expense to see it here.</p>
+            </div>
+
+            {% endif %}
+        </div>
+    </div>
+    <footer>
+        <p>AI Expense Tracker | Powered by Gemini AI</p>
+    </footer>
+</body>
+</html>
