@@ -1,5 +1,8 @@
 
-/* General styling */
+/* =================================
+   GENERAL STYLING
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -8,146 +11,209 @@
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f4f6fc;
+    background: linear-gradient(135deg, #f0f4ff, #f8fafc);
     color: #1e293b;
     min-height: 100vh;
 }
 
-/* Header */
+/* =================================
+   HEADER
+================================= */
+
 header {
-    background: linear-gradient(135deg, #4338ca, #6366f1);
+    background: linear-gradient(120deg, #0f766e, #2563eb);
     color: white;
     text-align: center;
-    padding: 40px 20px;
+    padding: 55px 20px;
+    position: relative;
+    overflow: hidden;
 }
 
 header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
 }
 
 header p {
-    color: #e0e7ff;
+    color: #dbeafe;
     font-size: 15px;
+    letter-spacing: 0.4px;
 }
 
-/* Main container */
+/* =================================
+   MAIN CONTAINER
+================================= */
+
 .container {
-    max-width: 1150px;
-    margin: 35px auto;
+    max-width: 1200px;
+    margin: 45px auto;
     padding: 0 20px;
 }
 
-/* Cards */
+/* =================================
+   CARDS
+================================= */
+
 .card {
-    background: white;
-    padding: 30px;
-    margin-bottom: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+    padding: 35px;
+    margin-bottom: 35px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.09);
+    transform: translateY(-3px);
 }
 
 .card h2 {
-    font-size: 22px;
-    color: #1e293b;
-    margin-bottom: 8px;
+    font-size: 24px;
+    color: #0f172a;
+    margin-bottom: 10px;
+    font-weight: 700;
 }
 
 .subtitle {
-    color: #94a3b8;
+    color: #64748b;
     font-size: 14px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    line-height: 1.6;
 }
 
-/* Form */
+/* =================================
+   FORM
+================================= */
+
 label {
     display: block;
     font-size: 14px;
     font-weight: 600;
-    color: #475569;
-    margin-top: 18px;
-    margin-bottom: 8px;
+    color: #334155;
+    margin-top: 20px;
+    margin-bottom: 9px;
 }
 
 input,
 textarea {
     width: 100%;
-    padding: 13px 15px;
-    border: 1px solid #dbe2ea;
-    border-radius: 8px;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
     background: #f8fafc;
     font-size: 14px;
+    color: #1e293b;
     outline: none;
-    transition: 0.3s;
+    transition: all 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input:hover,
+textarea:hover {
+    border-color: #94a3b8;
 }
 
 input:focus,
 textarea:focus {
-    border-color: #6366f1;
-    background: white;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    border-color: #0d9488;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
 }
 
 textarea {
-    height: 100px;
+    height: 110px;
     resize: vertical;
 }
 
-/* Submit button */
+/* =================================
+   SUBMIT BUTTON
+================================= */
+
 button {
     width: 100%;
-    margin-top: 25px;
-    padding: 14px;
+    margin-top: 28px;
+    padding: 15px;
     border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border-radius: 10px;
+    background: linear-gradient(120deg, #0f766e, #2563eb);
     color: white;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s ease;
 }
 
 button:hover {
-    background: #4338ca;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(79, 70, 229, 0.2);
+    background: linear-gradient(120deg, #115e59, #1d4ed8);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
 }
 
-/* Table */
+button:active {
+    transform: translateY(0);
+}
+
+/* =================================
+   TABLE
+================================= */
+
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
+    border-radius: 12px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
+    margin-top: 18px;
+    background: white;
 }
 
 thead {
-    background: #eef2ff;
+    background: #ecfdf5;
 }
 
 th {
-    color: #4338ca;
+    color: #0f766e;
     font-size: 13px;
+    font-weight: 700;
     text-align: left;
-    padding: 15px;
+    padding: 17px 15px;
     white-space: nowrap;
+    border-bottom: 2px solid #ccfbf1;
 }
 
 td {
-    padding: 15px;
-    border-bottom: 1px solid #edf0f5;
+    padding: 16px 15px;
+    border-bottom: 1px solid #e2e8f0;
     font-size: 14px;
     color: #475569;
 }
 
-tbody tr:hover {
-    background: #f8faff;
+tbody tr {
+    transition: background 0.25s ease;
 }
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #f0fdfa;
+}
+
+/* =================================
+   AMOUNT
+================================= */
 
 .amount {
     color: #059669;
@@ -155,82 +221,143 @@ tbody tr:hover {
     white-space: nowrap;
 }
 
-/* Category */
+/* =================================
+   CATEGORY BADGE
+================================= */
+
 .category {
     display: inline-block;
-    padding: 6px 10px;
+    padding: 7px 12px;
     border-radius: 20px;
-    background: #eef2ff;
-    color: #4338ca;
+    background: #ccfbf1;
+    color: #0f766e;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
 }
 
-/* Delete button */
+/* =================================
+   DELETE BUTTON
+================================= */
+
 .delete-btn {
     display: inline-block;
-    padding: 7px 12px;
-    background: #fef2f2;
-    color: #dc2626;
-    border-radius: 6px;
+    padding: 8px 14px;
+    background: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #ffe4e6;
+    border-radius: 8px;
     text-decoration: none;
     font-size: 12px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: all 0.3s ease;
     white-space: nowrap;
 }
 
 .delete-btn:hover {
-    background: #fee2e2;
+    background: #e11d48;
+    color: white;
+    border-color: #e11d48;
+    transform: translateY(-2px);
 }
 
-/* Empty history */
+/* =================================
+   EMPTY HISTORY
+================================= */
+
 .empty {
     text-align: center;
-    padding: 45px 20px;
+    padding: 55px 20px;
 }
 
 .empty-icon {
-    font-size: 45px;
-    margin-bottom: 15px;
+    font-size: 52px;
+    margin-bottom: 18px;
 }
 
 .empty h3 {
-    color: #334155;
-    margin-bottom: 8px;
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 10px;
 }
 
 .empty p {
     color: #94a3b8;
     font-size: 14px;
+    line-height: 1.6;
 }
 
-/* Footer */
+/* =================================
+   FOOTER
+================================= */
+
 footer {
     text-align: center;
-    padding: 20px;
-    color: #94a3b8;
+    padding: 25px 20px;
+    color: #64748b;
     font-size: 13px;
+    border-top: 1px solid #e2e8f0;
+    background: #ffffff;
 }
 
-/* Responsive design */
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
 @media (max-width: 768px) {
 
+    header {
+        padding: 40px 15px;
+    }
+
     header h1 {
-        font-size: 25px;
+        font-size: 27px;
+    }
+
+    header p {
+        font-size: 14px;
     }
 
     .container {
-        margin: 20px auto;
+        margin: 25px auto;
         padding: 0 12px;
     }
 
     .card {
-        padding: 20px;
+        padding: 22px;
+        margin-bottom: 22px;
+        border-radius: 14px;
     }
 
-    .table-wrapper {
-        overflow-x: auto;
+    .card h2 {
+        font-size: 21px;
+    }
+
+    th,
+    td {
+        padding: 13px 12px;
+    }
+
+    button {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .empty {
+        padding: 35px 12px;
+    }
+
+    .empty-icon {
+        font-size: 42px;
     }
 }
